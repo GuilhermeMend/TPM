@@ -6,7 +6,8 @@ Como usar (com o MySQL ligado, na pasta do projeto):
 É seguro rodar mais de uma vez: senhas que já são hash são ignoradas.
 """
 from werkzeug.security import generate_password_hash
-from app import conectar_banco
+import config  # noqa: F401  (carrega o .env antes de conectar)
+from db import conectar_banco
 
 PREFIXOS_HASH = ("scrypt:", "pbkdf2:")
 

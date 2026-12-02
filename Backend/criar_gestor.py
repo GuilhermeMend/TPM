@@ -10,7 +10,8 @@ import getpass
 import sys
 
 from werkzeug.security import generate_password_hash
-from app import conectar_banco
+import config  # noqa: F401  (carrega o .env antes de conectar)
+from db import conectar_banco
 
 TAMANHO_MINIMO_SENHA = 8
 

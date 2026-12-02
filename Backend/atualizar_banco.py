@@ -18,7 +18,8 @@ O que faz (pode rodar mais de uma vez, não apaga dado nenhum):
 Se as senhas ainda estiverem em texto puro, rode também:
     python migrar_senhas.py
 """
-from app import conectar_banco
+import config  # noqa: F401  (carrega o .env antes de conectar)
+from db import conectar_banco
 
 
 def tem_coluna(cursor, tabela, coluna):
